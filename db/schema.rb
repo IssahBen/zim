@@ -10,9 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_10_011242) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_13_165054) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "events", force: :cascade do |t|
+    t.string "name"
+    t.string "location"
+    t.date "date"
+    t.time "time"
+    t.text "description"
+    t.decimal "price", precision: 10, scale: 2
+    t.string "picture"
+    t.text "rules"
+    t.integer "attending"
+    t.integer "guest"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "organizers", force: :cascade do |t|
     t.string "email", default: "", null: false

@@ -9,6 +9,7 @@ Rails.application.routes.draw do
       post "login", to: "sessions#create"
       post "signup", to: "registrations#create"
       delete "logout", to: "sessions#destroy"
+      resources :events
     end
   end
 
@@ -18,6 +19,4 @@ Rails.application.routes.draw do
 
   end
 
-  # Define root path if needed
-  # root "posts#index"
 end
